@@ -1,6 +1,6 @@
+import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
-import org.testng.annotations.Test;
 
 public class KalibracjaTest {
     @Test
@@ -17,5 +17,17 @@ public class KalibracjaTest {
         assertEquals(15, Kalibracja.obliczWartoscKalibracyjna("a1b2c3d4e5f"));
         assertEquals(77, Kalibracja.obliczWartoscKalibracyjna("treb7uchet"));
         assertEquals(0, Kalibracja.obliczWartoscKalibracyjna("brak cyfr"));
+    }
+
+    @Test
+    void testSumaWartosciKalibracyjnych() {
+        List<String> linie = List.of(
+                "1abc2",
+                "pqr3stu8vwx",
+                "a1b2c3d4e5f",
+                "treb7uchet"
+        );
+
+        assertEquals(142, Kalibracja.sumaWartosciKalibracyjnych(linie));
     }
 }
